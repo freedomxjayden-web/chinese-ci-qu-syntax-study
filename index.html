@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>詞體制・曲體制・句子成分｜中文考前溫習網</title>
+  <meta name="description" content="專為中學生打造的中文溫習網站：涵蓋詞的體制、曲的體制、漢語句子成分重點精講、互動例句拆解、記憶閃卡與模擬測驗。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">文</span>
+        <div>
+          <h1>詞・曲體制與句子成分</h1>
+          <p class="subtitle">中文考前精講・互動拆解・閃卡與刷題溫習網</p>
+        </div>
+      </div>
+      <div class="header-stats" id="headerStats" aria-label="學習進度">
+        <div class="stat-pill">
+          <span class="stat-label">閃卡掌握</span>
+          <strong id="statMastered">0 / 0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">最高測驗</span>
+          <strong id="statBest">--</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav" role="tablist" aria-label="溫習單元導覽">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">總覽速查</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ci">詞的體制</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="qu">曲的體制</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="syntax">句子成分</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="flashcards">閃卡記憶</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">刷題測驗 <span class="badge-count" id="wrongBadge" hidden>0</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel active" role="tabpanel">
+      <div class="hero-card">
+        <div class="hero-text">
+          <span class="eyebrow">4 張工作紙全攻略</span>
+          <h2>一頁掌握「詞體制 × 曲體制 × 句子成分」</h2>
+          <p>按考綱分成四大溫習模塊：先讀精講筆記與對比表，再用互動拆解器練習，最後用 32 張閃卡與 42 題模擬測驗衝刺滿分。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-goto="quiz">立即開始模擬測驗</button>
+            <button class="btn btn-secondary" data-goto="flashcards">開始背誦閃卡</button>
+            <button class="btn btn-ghost" data-goto="syntax">練習句子成分劃分</button>
+          </div>
+        </div>
+        <div class="hero-roadmap">
+          <button class="roadmap-item theme-ci" data-goto="ci">
+            <span class="roadmap-tag">工作紙 × 2</span>
+            <strong>詞的體制</strong>
+            <span>別稱・詞牌詞題・字數分段・流派格律</span>
+          </button>
+          <button class="roadmap-item theme-qu" data-goto="qu">
+            <span class="roadmap-tag">工作紙 × 1</span>
+            <strong>曲的體制</strong>
+            <span>散曲雜劇・宮調曲牌・襯字特色・元曲四大家</span>
+          </button>
+          <button class="roadmap-item theme-syntax" data-goto="syntax">
+            <span class="roadmap-tag">工作紙 × 1</span>
+            <strong>句子成分</strong>
+            <span>主謂賓定狀補・符號法・提主幹與常見陷阱</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ci vs Qu Comparison Table -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="section-tag tag-red">高頻必考</span>
+            <h3>詞 vs 曲 終極對比速查表</h3>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th class="col-ci">詞（宋詞）</th>
+                <th class="col-qu">曲（元曲）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>興盛時代</strong></td>
+                <td>萌芽於隋唐，<strong>極盛於宋代</strong></td>
+                <td>興於金元，<strong>極盛於元代</strong></td>
+              </tr>
+              <tr>
+                <td><strong>常見別稱</strong></td>
+                <td><strong>長短句、詩餘</strong>、樂府、倚聲、曲子詞</td>
+                <td><strong>詞餘</strong></td>
+              </tr>
+              <tr>
+                <td><strong>襯字（最大分別）</strong></td>
+                <td><strong>不可加襯字</strong>，字數嚴格依詞譜</td>
+                <td><strong>可以加襯字</strong>（多為虛詞，不計入正字）</td>
+              </tr>
+              <tr>
+                <td><strong>押韻規則</strong></td>
+                <td>平仄分押（平押平、仄押仄），部分詞牌可換韻</td>
+                <td><strong>平仄通押</strong>、多<strong>一韻到底</strong>、常句句押韻</td>
+              </tr>
+              <tr>
+                <td><strong>語言風格</strong></td>
+                <td>較典雅、含蓄、書面化</td>
+                <td><strong>通俗淺白、口語化</strong>、生動活潑、多方言俚語</td>
+              </tr>
+              <tr>
+                <td><strong>主要體裁</strong></td>
+                <td>單調、雙調（上下片）、三疊、四疊</td>
+                <td><strong>散曲</strong>（小令、套數）＋<strong>雜劇</strong>（四折一楔子）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Syntax Cheat Sheet -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="section-tag tag-gold">背熟即得分</span>
+            <h3>句子成分萬能口訣與符號</h3>
+          </div>
+        </div>
+        <div class="mantra-box">
+          <p class="mantra-line">主謂賓，定狀補；主幹枝葉分清楚。</p>
+          <p class="mantra-line">定語必居主賓前，謂前為狀謂後補。</p>
+          <p class="mantra-line"><strong>「的」定、「地」狀、「得」後補。</strong></p>
+        </div>
+        <div class="syntax-legend-grid">
+          <div class="legend-chip role-subj"><span class="sym">══</span><strong>主語</strong><small>陳述對象（誰／什麼）</small></div>
+          <div class="legend-chip role-pred"><span class="sym">──</span><strong>謂語</strong><small>動作／狀態（做什麼／怎麼樣）</small></div>
+          <div class="legend-chip role-obj"><span class="sym">﹏﹏</span><strong>賓語</strong><small>動作涉及的對象</small></div>
+          <div class="legend-chip role-attr"><span class="sym">( )</span><strong>定語</strong><small>修飾主／賓（名詞前，「的」）</small></div>
+          <div class="legend-chip role-adv"><span class="sym">[ ]</span><strong>狀語</strong><small>修飾謂語（謂語前，「地」）</small></div>
+          <div class="legend-chip role-comp"><span class="sym">&lt; &gt;</span><strong>補語</strong><small>補充謂語（謂語後，「得」）</small></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: CI ==================== -->
+    <section id="tab-ci" class="tab-panel" role="tabpanel">
+      <div class="panel-intro theme-ci-bg">
+        <span class="eyebrow">詞體制（兩張工作紙重點）</span>
+        <h2>詞的體制全解析</h2>
+        <p>從起源別稱、詞牌詞題、字數與分段分類，到格律特點與婉約豪放兩大流派。</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>1. 起源與常見別稱</h3>
+          <ul class="bullet-list">
+            <li><strong>演變歷程</strong>：萌芽於<strong>隋唐</strong>，興起於唐五代，<strong>極盛於宋代</strong>（與唐詩並稱「唐詩宋詞」）。</li>
+            <li><strong>長短句</strong>：句式參差不齊、長短不一，故稱長短句。</li>
+            <li><strong>詩餘</strong>：由詩歌演變而來，最初是文人作詩之餘的抒情小品。</li>
+            <li><strong>曲子詞／倚聲／填詞／樂府</strong>：詞本可配樂歌唱，詞人按樂譜聲律「倚聲填詞」。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>2. 詞牌 vs 詞題（必考區分）</h3>
+          <div class="mini-compare">
+            <div class="mini-box">
+              <span class="mini-label label-ci">詞牌</span>
+              <p>樂調的名稱，規定<strong>字數、句數、平仄、押韻</strong>，通常<strong>與詞的內容無關</strong>。</p>
+              <p class="example-note">例：《念奴嬌》、《水調歌頭》、《青玉案》、《滿江紅》、《如夢令》</p>
+            </div>
+            <div class="mini-box">
+              <span class="mini-label label-gold">詞題</span>
+              <p>寫在詞牌後或下方，說明詞的<strong>內容或寫作背景</strong>（部分詞沒有詞題）。</p>
+              <p class="example-note">例：《念奴嬌・<strong>赤壁懷古</strong>》中的「赤壁懷古」</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Ci Dissector -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="section-tag tag-ci">互動練習</span>
+            <h3>名篇詞牌・分類即時拆解</h3>
+          </div>
+          <p class="card-hint">點擊下方名篇查看完整體制分析</p>
+        </div>
+        <div class="pill-selector" id="ciSelector"></div>
+        <div class="dissector-stage" id="ciStage"></div>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>3. 按字數與分段分類</h3>
+          <div class="sub-block">
+            <h4>按字數（常用標準）</h4>
+            <ul class="bullet-list">
+              <li><strong>小令</strong>：<strong>58 字以內</strong>（如《如夢令》、《浣溪沙》、《清平樂》）</li>
+              <li><strong>中調</strong>：<strong>59 – 90 字</strong>（如《青玉案》、《一剪梅》）</li>
+              <li><strong>長調（慢詞）</strong>：<strong>91 字以上</strong>（如《念奴嬌》、《水調歌頭》、《聲聲慢》）</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>按分段（「闋」或「片」）</h4>
+            <ul class="bullet-list">
+              <li><strong>單調</strong>：只有一段，多見於小令（如《十六字令》、《如夢令》）。</li>
+              <li><strong>雙調</strong>：分為<strong>上片（上闋）</strong>與<strong>下片（下闋）</strong>，最常見；常採「上片寫景，下片抒情／議論」結構。</li>
+              <li><strong>三疊／四疊</strong>：分三段或四段，較少見。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>4. 兩大風格流派</h3>
+          <div class="school-cards">
+            <div class="school-box school-soft">
+              <div class="school-title">婉約派</div>
+              <p><strong>風格</strong>：柔美細膩、含蓄委婉、情意深長。</p>
+              <p><strong>題材</strong>：多寫離愁別緒、兒女情長、傷春悲秋。</p>
+              <p><strong>代表詞人</strong>：<strong>柳永、李清照、秦觀、晏殊、周邦彥</strong>。</p>
+            </div>
+            <div class="school-box school-bold">
+              <div class="school-title">豪放派</div>
+              <p><strong>風格</strong>：雄渾奔放、氣勢豪邁、境界開闊。</p>
+              <p><strong>題材</strong>：多寫家國情懷、壯志豪情、邊塞風光、懷古詠史。</p>
+              <p><strong>代表詞人</strong>：<strong>蘇軾、辛棄疾</strong>（並稱「蘇辛」）。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3>5. 詞與近體詩（律詩／絕句）的異同</h3>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>近體詩（律詩／絕句）</th>
+                <th class="col-ci">詞</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>句式</strong></td>
+                <td>字數整齊（五言或七言）</td>
+                <td>長短不一（長短句）</td>
+              </tr>
+              <tr>
+                <td><strong>押韻</strong></td>
+                <td>通常只押<strong>平聲韻</strong>，一韻到底，不可換韻</td>
+                <td>平韻、仄韻皆可，部分詞牌<strong>可以換韻</strong></td>
+              </tr>
+              <tr>
+                <td><strong>對仗</strong></td>
+                <td>律詩規定<strong>頷聯、頸聯必須對仗</strong></td>
+                <td>沒有硬性規定，視詞牌而定</td>
+              </tr>
+              <tr>
+                <td><strong>平仄</strong></td>
+                <td>有嚴格平仄規定</td>
+                <td>按詞譜填寫，比近體詩更細緻嚴格</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 3: QU ==================== -->
+    <section id="tab-qu" class="tab-panel" role="tabpanel">
+      <div class="panel-intro theme-qu-bg">
+        <span class="eyebrow">曲體制（一張工作紙重點）</span>
+        <h2>元曲的體制與特色</h2>
+        <p>掌握散曲與雜劇的分別、宮調與曲牌格式、襯字概念，以及元曲四大家。</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>1. 散曲（清唱詩歌）</h3>
+          <p class="lead-note">只唱不演，沒有說白和動作，屬於詩歌體裁。</p>
+          <ul class="bullet-list">
+            <li><strong>小令</strong>：單支獨立的曲子，篇幅短小精悍。<br><span class="example-note">例：馬致遠《天淨沙・秋思》、張養浩《山坡羊・潼關懷古》</span></li>
+            <li><strong>套數（散套／套曲）</strong>：把<strong>同一宮調</strong>的兩支以上曲子連綴成套，<strong>一韻到底</strong>，結尾通常有<strong>「尾聲」</strong>。<br><span class="example-note">例：睢景臣《般涉調・哨遍・高祖還鄉》</span></li>
+            <li><strong>帶過曲</strong>：將兩三支音律相協的曲牌相連而成，介於小令與套數之間。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>2. 雜劇（舞台戲曲）</h3>
+          <p class="lead-note">集唱、念、做於一體的舞台戲劇。</p>
+          <ul class="bullet-list">
+            <li><strong>三大組成</strong>：<strong>曲詞</strong>（歌唱部分）＋<strong>賓白</strong>（對話獨白）＋<strong>科介</strong>（動作、表情及舞台提示）。</li>
+            <li><strong>結構體制</strong>：通常為<strong>「四折一楔子」</strong>（四幕加上一個序幕或過場）。</li>
+            <li><strong>主唱規則</strong>：每折一般只由<strong>一個主角</strong>（正末或正旦）主唱，並一韻到底。</li>
+            <li><strong>主要角色</strong>：<strong>末</strong>（男角）、<strong>旦</strong>（女角）、<strong>淨</strong>（花面／粗獷或反派）、<strong>丑</strong>（滑稽角色）。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Palace mode / Qu pai / Title dissector -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="section-tag tag-qu">格式必背</span>
+            <h3>宮調・曲牌・曲題 三段式拆解</h3>
+          </div>
+        </div>
+        <div class="qu-formula">
+          <div class="qu-part part-gong">
+            <span class="part-tag">宮調</span>
+            <strong>【越調】</strong>
+            <small>決定樂曲調式、音高與音樂風格</small>
+          </div>
+          <span class="qu-plus">＋</span>
+          <div class="qu-part part-pai">
+            <span class="part-tag">曲牌</span>
+            <strong>天淨沙</strong>
+            <small>規定句數、正字字數、平仄與押韻</small>
+          </div>
+          <span class="qu-plus">・</span>
+          <div class="qu-part part-title">
+            <span class="part-tag">曲題</span>
+            <strong>秋思</strong>
+            <small>標明作品的主題內容</small>
+          </div>
+        </div>
+      </article>
+
+      <!-- Interactive Chenzi Microscope -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="section-tag tag-red">元曲最大特色</span>
+            <h3>互動「襯字」顯微鏡</h3>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggleChenzi" checked />
+            <span>標示並高亮襯字</span>
+          </label>
+        </div>
+        <p class="card-desc">
+          <strong>什麼是襯字？</strong>在曲譜規定的<strong>正字</strong>之外，為了補足語氣、加強口語節奏或表達情感而額外加上去的字（多為虛詞、副詞、連詞）。<strong>襯字不計入正字字數</strong>，演唱時輕快帶過。
+        </p>
+        <div class="chenzi-examples" id="chenziExamples"></div>
+      </article>
+
+      <!-- Four Great Masters -->
+      <article class="card">
+        <h3>3. 元曲四大家（常考配對）</h3>
+        <div class="masters-grid">
+          <div class="master-card">
+            <span class="master-name">關漢卿</span>
+            <span class="master-work">代表作：《竇娥冤》</span>
+            <small>元曲四大家之首</small>
+          </div>
+          <div class="master-card">
+            <span class="master-name">馬致遠</span>
+            <span class="master-work">代表作：《漢宮秋》、《天淨沙・秋思》</span>
+            <small>被譽為「秋思之祖」</small>
+          </div>
+          <div class="master-card">
+            <span class="master-name">白樸</span>
+            <span class="master-work">代表作：《梧桐雨》</span>
+            <small>寫唐明皇與楊貴妃故事</small>
+          </div>
+          <div class="master-card">
+            <span class="master-name">鄭光祖</span>
+            <span class="master-work">代表作：《倩女離魂》</span>
+            <small>曲詞清麗婉轉</small>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 4: SYNTAX ==================== -->
+    <section id="tab-syntax" class="tab-panel" role="tabpanel">
+      <div class="panel-intro theme-syntax-bg">
+        <span class="eyebrow">句子成分（一張工作紙重點）</span>
+        <h2>漢語六大句子成分精講</h2>
+        <p>分清「主幹」與「修飾」，看懂符號標記，避開考試最常錯的 4 大陷阱。</p>
+      </div>
+
+      <!-- 6 Components Cards -->
+      <div class="grid-3">
+        <article class="card comp-card border-subj">
+          <div class="comp-top"><span class="comp-sym role-subj">══</span><h4>主語（主幹）</h4></div>
+          <p>句子陳述的對象，回答「<strong>誰</strong>」或「<strong>什麼</strong>」。多由名詞、代詞充當。</p>
+          <p class="comp-ex">例：<span class="hl-subj">小明</span>正在溫習。</p>
+        </article>
+        <article class="card comp-card border-pred">
+          <div class="comp-top"><span class="comp-sym role-pred">──</span><h4>謂語（主幹）</h4></div>
+          <p>說明主語「<strong>做什麼</strong>」、「<strong>怎麼樣</strong>」或「<strong>是什麼</strong>」。多由動詞、形容詞充當。</p>
+          <p class="comp-ex">例：小明<span class="hl-pred">溫習</span>功課。／天氣<span class="hl-pred">很涼爽</span>。</p>
+        </article>
+        <article class="card comp-card border-obj">
+          <div class="comp-top"><span class="comp-sym role-obj">﹏﹏</span><h4>賓語（主幹）</h4></div>
+          <p>動詞謂語所涉及的人或事物，位於動詞<strong>後面</strong>。</p>
+          <p class="comp-ex">例：小明溫習<span class="hl-obj">中文</span>。</p>
+        </article>
+        <article class="card comp-card border-attr">
+          <div class="comp-top"><span class="comp-sym role-attr">( )</span><h4>定語（修飾）</h4></div>
+          <p>修飾或限制<strong>主語或賓語</strong>，位於名詞<strong>前面</strong>，常用助詞「<strong>的</strong>」。</p>
+          <p class="comp-ex">例：<span class="hl-attr">(勤奮的)</span>小明看<span class="hl-attr">(這本)</span>書。</p>
+        </article>
+        <article class="card comp-card border-adv">
+          <div class="comp-top"><span class="comp-sym role-adv">[ ]</span><h4>狀語（修飾）</h4></div>
+          <p>修飾或限制<strong>謂語</strong>，位於謂語<strong>前面</strong>，表時間、地點、程度、方式、否定等，常用「<strong>地</strong>」。</p>
+          <p class="comp-ex">例：小明<span class="hl-adv">[昨天認真地]</span>溫習。</p>
+        </article>
+        <article class="card comp-card border-comp">
+          <div class="comp-top"><span class="comp-sym role-comp">&lt; &gt;</span><h4>補語（修飾）</h4></div>
+          <p>補充說明<strong>謂語</strong>的結果、程度、趨向、次數或時長，位於謂語<strong>後面</strong>，常用「<strong>得</strong>」。</p>
+          <p class="comp-ex">例：小明寫得<span class="hl-comp">&lt;非常工整&gt;</span>。</p>
+        </article>
+      </div>
+
+      <!-- Interactive Sentence Analyzer -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="section-tag tag-gold">互動透視鏡</span>
+            <h3>句子成分實戰拆解練習</h3>
+          </div>
+          <div class="mode-pills" id="syntaxModePills">
+            <button class="pill-btn active" data-mode="full">完整成分標註</button>
+            <button class="pill-btn" data-mode="trunk">只看句子主幹</button>
+            <button class="pill-btn" data-mode="plain">原句（先自己想）</button>
+          </div>
+        </div>
+        <div class="pill-selector" id="sentenceSelector"></div>
+        <div class="analyzer-stage" id="analyzerStage"></div>
+      </article>
+
+      <!-- 4 Exam Pitfalls -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="section-tag tag-red">最易失分</span>
+            <h3>四大高頻考試陷阱</h3>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="trap-box">
+            <h4>陷阱 1：時間／地點放句首，仍是狀語！</h4>
+            <p>「<strong>[昨天晚上]</strong>，<strong>[在圖書館裡]</strong>，<u>同學們</u>認真地溫習。」</p>
+            <p class="trap-note">很多同學誤把「昨天晚上」當主語，其實動作發出者「同學們」才是主語，句首時間／地點是<strong>狀語</strong>。</p>
+          </div>
+          <div class="trap-box">
+            <h4>陷阱 2：分清動詞後是「賓語」還是「補語」</h4>
+            <p>接人／事物 → <strong>賓語</strong>（看<strong>電影</strong>、跑<strong>馬拉松</strong>）</p>
+            <p>接結果／程度／次數／時長／趨向 → <strong>補語</strong>（看<strong>完</strong>、看<strong>了兩小時</strong>、看<strong>過三次</strong>、跑<strong>進來</strong>、跑<strong>得氣喘吁吁</strong>）</p>
+          </div>
+          <div class="trap-box">
+            <h4>陷阱 3：抽取主幹時要保留「否定詞」</h4>
+            <p>原句：「我從來<strong>沒有</strong>看過這部感人的電影。」</p>
+            <p class="trap-note">主幹應為「我<strong>沒有</strong>看電影」（而非「我看電影」），否則句意完全相反！</p>
+          </div>
+          <div class="trap-box">
+            <h4>陷阱 4：「的、地、得」快速判斷</h4>
+            <p><strong>的</strong>＋名詞 → 前面是<strong>定語</strong>（美麗<strong>的</strong>花朵）</p>
+            <p><strong>地</strong>＋動詞/形容詞 → 前面是<strong>狀語</strong>（迅速<strong>地</strong>奔跑）</p>
+            <p>動詞/形容詞＋<strong>得</strong> → 後面是<strong>補語</strong>（笑<strong>得</strong>很開心）</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 5: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="tab-panel" role="tabpanel">
+      <div class="panel-intro theme-ink-bg">
+        <span class="eyebrow">主動回憶訓練</span>
+        <h2>重點記憶閃卡</h2>
+        <p>點擊卡片翻面（或按空白鍵 Space 翻面、左右方向鍵切換）。標記已掌握的考點，集中攻克未熟內容。</p>
+      </div>
+
+      <div class="toolbar card">
+        <div class="filter-group" id="fcFilters">
+          <button class="filter-btn active" data-cat="all">全部</button>
+          <button class="filter-btn" data-cat="ci">詞的體制</button>
+          <button class="filter-btn" data-cat="qu">曲的體制</button>
+          <button class="filter-btn" data-cat="syntax">句子成分</button>
+          <button class="filter-btn" data-cat="unmastered">僅看未掌握</button>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-sm btn-ghost" id="fcShuffleBtn">隨機打亂</button>
+          <button class="btn btn-sm btn-ghost" id="fcResetBtn">重置進度</button>
+        </div>
+      </div>
+
+      <div class="flashcard-area">
+        <div class="fc-progress-row">
+          <span id="fcCounter">第 1 / 1 張</span>
+          <span id="fcMasterStatus" class="status-pill">未掌握</span>
+        </div>
+
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="點擊翻轉閃卡">
+          <div class="flashcard-inner" id="flashcardInner">
+            <div class="flashcard-face flashcard-front">
+              <span class="fc-cat-badge" id="fcCatBadge">詞的體制</span>
+              <h3 id="fcQuestion">載入中...</h3>
+              <p class="fc-tap-hint">點擊卡片或按 Space 查看答案</p>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="fc-cat-badge">參考答案</span>
+              <div class="fc-answer" id="fcAnswer"></div>
+              <p class="fc-tip" id="fcTip"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn btn-ghost" id="fcPrevBtn">← 上一張</button>
+          <button class="btn btn-warn" id="fcNeedReviewBtn">再溫一次</button>
+          <button class="btn btn-success" id="fcMasterBtn">✓ 已掌握</button>
+          <button class="btn btn-ghost" id="fcNextBtn">下一張 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: QUIZ ==================== -->
+    <section id="tab-quiz" class="tab-panel" role="tabpanel">
+      <!-- Quiz Setup View -->
+      <div id="quizSetupView">
+        <div class="panel-intro theme-red-bg">
+          <span class="eyebrow">實戰模擬測驗</span>
+          <h2>分類刷題 &amp; 綜合模擬考</h2>
+          <p>共 42 道精選試題，涵蓋詞體制、曲體制、詞曲對比與句子成分實戰分析，每題皆附詳細解析。</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>選擇測驗範圍</h3>
+            <div class="quiz-options-grid" id="quizCategoryGroup">
+              <button class="choice-card active" data-qcat="all">
+                <strong>全部綜合測驗</strong>
+                <span>詞體制＋曲體制＋句子成分</span>
+              </button>
+              <button class="choice-card" data-qcat="ci">
+                <strong>詞的體制專練</strong>
+                <span>起源別稱、詞牌分類、格律流派</span>
+              </button>
+              <button class="choice-card" data-qcat="qu">
+                <strong>曲的體制專練</strong>
+                <span>散曲雜劇、宮調襯字、詞曲比較</span>
+              </button>
+              <button class="choice-card" data-qcat="syntax">
+                <strong>句子成分專練</strong>
+                <span>主謂賓定狀補、提主幹、陷阱題</span>
+              </button>
+            </div>
+
+            <div class="quiz-settings-row">
+              <div>
+                <label class="setting-label" for="quizCountSelect">題目數量</label>
+                <select id="quizCountSelect" class="select-input">
+                  <option value="10">10 題（快速小測）</option>
+                  <option value="20" selected>20 題（標準模擬）</option>
+                  <option value="all">全部題目（終極刷題）</option>
+                </select>
+              </div>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="quizShuffleCheck" checked />
+                <span>隨機打亂題目與選項</span>
+              </label>
+            </div>
+
+            <div class="quiz-start-actions">
+              <button class="btn btn-primary btn-lg" id="startQuizBtn">開始測驗</button>
+              <button class="btn btn-secondary btn-lg" id="retryWrongBtn" hidden>重練錯題（<span id="wrongCountText">0</span> 題）</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>最近測驗紀錄</h3>
+              <button class="btn btn-sm btn-ghost" id="clearHistoryBtn">清除紀錄</button>
+            </div>
+            <div id="quizHistoryList" class="history-list">
+              <p class="empty-msg">暫無測驗紀錄，快來完成第一次小測吧！</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Quiz Active View -->
+      <div id="quizActiveView" hidden>
+        <div class="quiz-topbar card">
+          <div class="quiz-progress-info">
+            <span class="fc-cat-badge" id="qCatTag">詞的體制</span>
+            <strong id="qProgressText">第 1 / 10 題</strong>
+          </div>
+          <div class="quiz-topbar-right">
+            <span class="score-live" id="qLiveScore">目前得分：0</span>
+            <button class="btn btn-sm btn-ghost" id="quitQuizBtn">退出測驗</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="qProgressBar"></div>
+          </div>
+        </div>
+
+        <article class="card quiz-question-card">
+          <h3 class="q-prompt" id="qPrompt"></h3>
+          <div class="q-options" id="qOptions"></div>
+          <div class="q-explanation" id="qExplanation" hidden></div>
+          <div class="q-footer">
+            <button class="btn btn-primary" id="qNextBtn" hidden>下一題 →</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Quiz Result View -->
+      <div id="quizResultView" hidden>
+        <article class="card result-card">
+          <span class="eyebrow">測驗完成</span>
+          <div class="result-score-ring">
+            <strong id="resultPercent">0%</strong>
+            <span id="resultFraction">0 / 0 題正確</span>
+          </div>
+          <p class="result-comment" id="resultComment"></p>
+          <div class="hero-actions center-actions">
+            <button class="btn btn-primary" id="resultRetryWrongBtn" hidden>立即重練本次錯題</button>
+            <button class="btn btn-secondary" id="resultRestartBtn">再做一次</button>
+            <button class="btn btn-ghost" id="resultBackBtn">返回測驗設定</button>
+          </div>
+          <div class="result-review-list" id="resultReviewList"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>中文考前溫習網｜詞體制・曲體制・句子成分｜純靜態網頁，支援手機與電腦隨時溫習</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
